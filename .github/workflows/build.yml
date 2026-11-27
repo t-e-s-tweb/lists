@@ -131,22 +131,22 @@ jobs:
         #  ./main/
         
 
-    #- name: Build for Android arm64 (with NDK and CGO enabled)
-      #run: |
-      #  echo Download Android NDK r28b
-     #   wget -qO android-ndk.zip https://dl.google.com/android/repository/android-ndk-r28b-linux.zip
-     #   unzip android-ndk.zip
-      #  rm android-ndk.zip
-        # Setup CC and CXX for arm64 android
-       # export CC=$(realpath android-ndk-*/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang)
-      #  export CXX=$(realpath android-ndk-*/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++)
-#        export GOEXPERIMENT="jsonv2,newinliner"
+    - name: Build for Android arm64 (with NDK and CGO enabled)
+      run: |
+        echo Download Android NDK r28b
+        wget -qO android-ndk.zip https://dl.google.com/android/repository/android-ndk-r28b-linux.zip
+        unzip android-ndk.zip
+        rm android-ndk.zip
+        #Setup CC and CXX for arm64 android
+        export CC=$(realpath android-ndk-*/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang)
+        export CXX=$(realpath android-ndk-*/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++)
+        export GOEXPERIMENT="jsonv2,newinliner"
        
-        #go build -o xandroid64 -tags http2legacy -trimpath -gcflags="all=-l=4" -buildvcs=false -ldflags "-s -w -buildid= -checklinkname=0 -extldflags=-Wl,--pack-dyn-relocs=android" -v ./main
-    #  env:
-      #  CGO_ENABLED: 1
-      #  GOOS: android
-       # GOARCH: arm64
+        go build -o xandroid64 -tags http2legacy -trimpath -gcflags="all=-l=4" -buildvcs=false -ldflags "-s -w -buildid= -checklinkname=0 -extldflags=-Wl,--pack-dyn-relocs=android" -v ./main
+      env:
+        CGO_ENABLED: 1
+        GOOS: android
+        GOARCH: arm64
     - name: Build for Windows amd64 (non-console)
       run: |
         GOEXPERIMENT=greenteagc 
@@ -189,14 +189,14 @@ jobs:
     #     GOOS=linux GOARCH=amd64 CC="zig cc -target x86_64-linux-musl" CXX="zig c++ -target x86_64-linux-musl" \
     #       go build -o xadm64 -trimpath -ldflags "-s -w -buildid=" ./main
 
-    #- name: Upload Android binaries to release
-    #  uses: svenstaro/upload-release-action@2.7.0
-   #   with:
-     #   repo_token: ${{ secrets.GITHUB_TOKEN }}
-     #   file: ./xandroid64*
-     #   tag: ${{ github.ref }}
-     #   overwrite: true
-      #  file_glob: true
+    - name: Upload Android binaries to release
+      uses: svenstaro/upload-release-action@2.7.0
+      with:
+        repo_token: ${{ secrets.GITHUB_TOKEN }}
+        file: ./xandroid64*
+        tag: ${{ github.ref }}
+        overwrite: true
+        file_glob: true
 
   #  - name: Upload Windows binaries to release
   #    uses: svenstaro/upload-release-action@2.7.0
