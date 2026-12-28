@@ -51,11 +51,11 @@ sed -i 's/logHandler.Handle(msg)/\/\/ logHandler.Handle(msg)/' common/log/log.go
 
 # Comment out the line and import in main/version.go
 
-sed -i '/.*"fmt".*/ s/.*$/\/\/ &/' main/version.go
-sed -i '/func printVersion() {/{n;s/^/\t\/\/ /;n;s/^/\t\/\/ /;n;s/^/\t\/\/ /;n;s/^/\t\/\/ /;}' main/version.go
+#sed -i '/.*"fmt".*/ s/.*$/\/\/ &/' main/version.go
+#sed -i '/func printVersion() {/{n;s/^/\t\/\/ /;n;s/^/\t\/\/ /;n;s/^/\t\/\/ /;n;s/^/\t\/\/ /;}' main/version.go
 
 
-sed -i 's/"github.com\/xtls\/xray-core\/core"/\/\/ "github.com\/xtls\/xray-core\/core"/' main/version.go
+#sed -i 's/"github.com\/xtls\/xray-core\/core"/\/\/ "github.com\/xtls\/xray-core\/core"/' main/version.go
 
 # Comment out the lines in main/run.go
 sed -i 's/log.Println("Using confdir from arg:", configDir)/\/\/ log.Println("Using confdir from arg:", configDir)/' main/run.go
